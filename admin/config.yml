@@ -2,7 +2,7 @@
 # WAŻNE: w linii "repo" wpisz swój login GitHub i nazwę repozytorium, np. jan-kowalski/dosprint-sklep
 backend:
   name: github
-  repo: TWOJ-LOGIN-GITHUB/dosprint-sklep
+  repo: 51mati/dosprint-sklep
   branch: main
 
 locale: pl
