@@ -57,7 +57,13 @@ button:disabled { opacity: 0.55; cursor: default; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .thumb { aspect-ratio: 4 / 3; background: var(--tile); display: grid; place-items: center; position: relative; max-width: 100%; overflow: hidden; }
 .thumb svg { width: 46%; height: auto; color: var(--accent); }
-.thumb img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slides { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slides::-webkit-scrollbar { display: none; }
+.slides img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.snav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 1.1rem; line-height: 1; display: grid; place-items: center; padding: 0; opacity: 0.92; }
+.snav.prev { left: 8px; }
+.snav.next { right: 8px; }
+.scount { position: absolute; right: 8px; bottom: 8px; z-index: 2; font-size: 0.75rem; font-weight: 600; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-variant-numeric: tabular-nums; }
 .tag { position: absolute; top: 10px; left: 10px; z-index: 1; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; color: var(--muted); }
 .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .card h3 { font-family: var(--font-display); font-size: 1.08rem; margin: 0; letter-spacing: -0.005em; }
@@ -219,7 +225,8 @@ function norm(raw, idx, used) {
     desc: raw.description || "", note: raw.note || "",
     cats: Array.isArray(raw.categories) ? raw.categories : [],
     dn: Number(raw.discount_from) || 0, dp: Number(raw.discount_percent) || 0,
-    image: imgPath(raw.image), icon: SVG[raw.icon] ? raw.icon : "box"
+    images: [raw.image].concat(Array.isArray(raw.gallery) ? raw.gallery : []).map(function (x) { return imgPath(typeof x === "object" && x ? x.image : x); }).filter(Boolean),
+    icon: SVG[raw.icon] ? raw.icon : "box"
   };
 }
 
@@ -244,7 +251,13 @@ function renderGrid() {
   $("grid").innerHTML = list.map(function (p) {
     var cat = p.cats[0];
     var tag = cat ? '<span class="tag">' + (cat === "auto" ? "Do auta" : "Sezonowe") + '</span>' : "";
-    var img = p.image ? '<img class="photo" src="/.netlify/images?url=' + encodeURIComponent(p.image) + '&amp;w=800&amp;fit=cover" data-o="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="if(this.dataset.o&amp;&amp;this.src.indexOf(\'netlify/images\')>-1){this.src=this.dataset.o}else{this.remove()}">' : "";
+    var img = "";
+    if (p.images.length) {
+      img = '<div class="slides">' + p.images.map(function (src, k) {
+        return '<img src="/.netlify/images?url=' + encodeURIComponent(src) + '&amp;w=800&amp;fit=cover" data-o="' + esc(src) + '" alt="' + esc(p.name) + (p.images.length > 1 ? ' (' + (k + 1) + ')' : '') + '" loading="lazy" onerror="if(this.dataset.o&amp;&amp;this.src.indexOf(\'netlify/images\')>-1){this.src=this.dataset.o}else{this.remove()}">';
+      }).join("") + '</div>';
+      if (p.images.length > 1) img += '<button class="snav prev" type="button" data-slide="-1" aria-label="Poprzednie zdjęcie">‹</button><button class="snav next" type="button" data-slide="1" aria-label="Następne zdjęcie">›</button><span class="scount">1/' + p.images.length + '</span>';
+    }
     return '<article class="card"><div class="thumb">' + tag + '<svg viewBox="0 0 100 100" aria-hidden="true">' + SVG[p.icon] + '</svg>' + img + '</div>' +
       '<div class="body"><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p><div class="meta">' + esc(metaLine(p)) + '</div>' +
       '<div class="row"><span class="price">' + zl(p.price) + '</span><button class="add" type="button" data-add="' + esc(p.id) + '">Dodaj</button></div></div></article>';
@@ -292,7 +305,10 @@ function change(id, d) {
 document.addEventListener("click", function (e) {
   var t = e.target.closest("button");
   if (!t) return;
-  if (t.dataset.add) {
+  if (t.dataset.slide) {
+    var sl = t.parentNode.querySelector(".slides");
+    if (sl) sl.scrollBy({ left: Number(t.dataset.slide) * sl.clientWidth, behavior: "smooth" });
+  } else if (t.dataset.add) {
     var it = cart.filter(function (i) { return i.id === t.dataset.add; })[0];
     if (it) it.q++; else cart.push({ id: t.dataset.add, q: 1 });
     saveCart(); renderCart();
@@ -307,6 +323,12 @@ document.addEventListener("click", function (e) {
     renderGrid();
   }
 });
+document.addEventListener("scroll", function (e) {
+  var s = e.target;
+  if (!s || !s.classList || !s.classList.contains("slides")) return;
+  var c = s.parentNode.querySelector(".scount");
+  if (c) c.textContent = (Math.round(s.scrollLeft / s.clientWidth) + 1) + "/" + s.children.length;
+}, true);
 $("open-cart").addEventListener("click", openCart);
 $("close-cart").addEventListener("click", closeCart);
 $("scrim").addEventListener("click", closeCart);
