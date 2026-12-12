@@ -42,9 +42,13 @@
       "discount_from": 10,
       "price": 24.99,
       "name": "Figrurka do samochodu + zapach - Stitch z sercem!",
+      "gallery": [
+        "/images/uploads/1251.jpg",
+        "/images/uploads/1252.jpg"
+      ],
       "note": "",
       "icon": "vent",
-      "image": "",
+      "image": "/images/uploads/1250.jpg",
       "categories": [
         "auto"
       ],
