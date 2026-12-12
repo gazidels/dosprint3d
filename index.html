@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DosPrint – sklep z wydrukami 3D</title>
+<meta name="description" content="DosPrint – druk 3D na zamówienie. Figurki i zapachy do samochodu, lampki, ozdoby świąteczne i sezonowe. Zamów online.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DosPrint – sklep z wydrukami 3D">
+<meta property="og:description" content="Figurki i zapachy do samochodu, lampki i ozdoby sezonowe z druku 3D.">
+<link rel="icon" type="image/png" href="favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"DosPrint","description":"Druk 3D na zamówienie: figurki i zapachy do samochodu, lampki i ozdoby sezonowe.","email":"kldos.print@gmail.com","telephone":"+48 516 857 116","logo":"logo-full.jpg","sameAs":["https://www.instagram.com/dosprint3d","https://www.tiktok.com/@dosprint3d","https://www.facebook.com/share/1BaVGdodNB/"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #f5f6f4; --surface: #ffffff; --fg: #151816; --muted: #5d645f; --line: #dde0dc;
+  --accent: #e8501a; --accent-fg: #ffffff; --tile: #eceeea; --ok: #1f7a4d;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121412; --surface: #1a1d1a; --fg: #eef0ed; --muted: #9aa29c; --line: #2c312d;
+    --accent: #ff6a33; --accent-fg: #151816; --tile: #232723; --ok: #5cc38b;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+header.top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+.brand img { width: 36px; height: 36px; border-radius: 8px; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { opacity: 0.55; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cart-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--fg); color: var(--bg); border: 0; border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+.cart-btn .n { background: var(--accent); color: var(--accent-fg); border-radius: 999px; min-width: 22px; height: 22px; display: inline-grid; place-items: center; font-size: 0.8rem; padding: 0 6px; }
+
+.hero { padding-block: 48px 28px; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 16ch; text-wrap: balance; }
+.hero p { margin: 0; color: var(--muted); max-width: 52ch; font-size: 1.05rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; color: var(--muted); font-size: 0.9rem; }
+.facts b { color: var(--fg); font-weight: 600; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 8px 20px; }
+.chip { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; padding-bottom: 56px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.thumb { aspect-ratio: 4 / 3; background: var(--tile); display: grid; place-items: center; position: relative; max-width: 100%; overflow: hidden; }
+.thumb svg { width: 46%; height: auto; color: var(--accent); }
+.thumb img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tag { position: absolute; top: 10px; left: 10px; z-index: 1; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; color: var(--muted); }
+.card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card h3 { font-family: var(--font-display); font-size: 1.08rem; margin: 0; letter-spacing: -0.005em; }
+.card p { margin: 0; color: var(--muted); font-size: 0.88rem; flex: 1; }
+.meta { font-size: 0.8rem; color: var(--muted); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.price { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.add { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; }
+.add:active { transform: translateY(1px); }
+.empty-shop { grid-column: 1 / -1; color: var(--muted); padding: 24px 0; }
+
+.how { border-top: 1px solid var(--line); padding-block: 40px 56px; }
+.how h2 { font-family: var(--font-display); font-size: 1.4rem; margin: 0 0 18px; letter-spacing: -0.01em; }
+.how ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; counter-reset: s; }
+.how li { counter-increment: s; color: var(--muted); }
+.how li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); color: var(--fg); font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; }
+.how li b { display: block; color: var(--fg); font-weight: 600; }
+footer { border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); font-size: 0.85rem; }
+footer img { border-radius: 12px; display: block; margin-bottom: 16px; }
+footer a { color: var(--fg); }
+.mailbox { user-select: all; font-weight: 600; }
+
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 40; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); z-index: 50; background: var(--surface); border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+.drawer header { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); }
+.drawer h2 { font-family: var(--font-display); margin: 0; font-size: 1.2rem; }
+.x { background: none; border: 1px solid var(--line); border-radius: 6px; width: 34px; height: 34px; }
+.scroll { overflow-y: auto; flex: 1; padding: 16px; min-width: 0; }
+.empty { color: var(--muted); padding: 24px 0; }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.line .nm { font-weight: 600; }
+.line .sub { color: var(--muted); font-size: 0.85rem; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; }
+.qty button { background: none; border: 0; width: 30px; height: 30px; font-size: 1.1rem; }
+.qty span { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.rm { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 0.82rem; padding: 0; }
+.total { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; padding: 16px 0 4px; font-variant-numeric: tabular-nums; }
+.scroll form { display: grid; gap: 12px; margin-top: 16px; }
+label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 500; }
+input, textarea, select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; width: 100%; min-width: 0; }
+textarea { resize: vertical; min-height: 70px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 420px) { .two { grid-template-columns: 1fr; } }
+.primary { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 8px; padding: 12px 16px; font-weight: 600; width: 100%; }
+.ghost { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-weight: 500; }
+.note { font-size: 0.82rem; color: var(--muted); }
+.errmsg { color: var(--accent); font-size: 0.88rem; margin: 0; }
+.done h3 { font-family: var(--font-display); margin: 0 0 6px; color: var(--ok); }
+.done textarea { min-height: 200px; font-size: 0.82rem; }
+.done .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.honey { position: absolute; left: -9999px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="logo-icon.jpg" alt="" width="36" height="36">DosPrint</div>
+    <button class="cart-btn" id="open-cart" type="button" aria-label="Otwórz koszyk">Koszyk <span class="n" id="count">0</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1 id="hero-title">Wydruki 3D, które mają charakter.</h1>
+    <p id="hero-text">Figurki i zapachy do samochodu, lampki i ozdoby sezonowe z druku 3D.</p>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="filters" role="group" aria-label="Kategorie">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Wszystko</button>
+      <button class="chip" type="button" data-f="auto" aria-pressed="false">Do samochodu</button>
+      <button class="chip" type="button" data-f="sezon" aria-pressed="false">Sezonowe</button>
+    </div>
+    <div class="grid" id="grid"><p class="empty-shop">Ładowanie oferty…</p></div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>Jak zamówić</h2>
+      <ol>
+        <li><b>Wybierz produkty</b>Dodaj je do koszyka i wybierz kolor w uwagach.</li>
+        <li><b>Wypełnij formularz</b>Podaj dane do wysyłki i wyślij zamówienie.</li>
+        <li><b>Potwierdzamy zamówienie</b>Odezwiemy się z kosztem wysyłki i danymi do płatności.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-full.jpg" alt="Logo DosPrint" width="140" height="134">
+    <p style="margin:0 0 6px"><b style="color:var(--fg)">DosPrint</b> · Druk 3D na zamówienie · Ceny w złotych.</p>
+    <p style="margin:0 0 6px">Kontakt: <span class="mailbox" id="f-email">kldos.print@gmail.com</span> · <span class="mailbox" id="f-ph1">516 857 116</span> · <span class="mailbox" id="f-ph2">516 505 212</span></p>
+    <p style="margin:0"><a href="https://www.instagram.com/dosprint3d">Instagram</a> · <a href="https://www.tiktok.com/@dosprint3d">TikTok</a> · <a href="https://www.facebook.com/share/1BaVGdodNB/">Facebook</a></p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Koszyk">
+  <header>
+    <h2>Twój koszyk</h2>
+    <button class="x" id="close-cart" type="button" aria-label="Zamknij koszyk">✕</button>
+  </header>
+  <div class="scroll" id="cart-body"></div>
+</aside>
+
+<!-- Formularz wykryty przez Netlify Forms (zamówienia trafiają do panelu Netlify). Wysyłkę robi skrypt poniżej. -->
+<form name="zamowienie" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="zamowienie">
+  <input name="bot-field">
+  <input name="imie"><input name="email"><input name="telefon">
+  <textarea name="adres"></textarea><input name="dostawa"><textarea name="uwagi"></textarea>
+  <textarea name="zamowienie"></textarea><input name="razem">
+</form>
+
+<script>
+var settings = {
+  email: "kldos.print@gmail.com", phone1: "516 857 116", phone2: "516 505 212",
+  hero_title: "Wydruki 3D, które mają charakter.",
+  hero_text: "Figurki i zapachy do samochodu, lampki i ozdoby sezonowe z druku 3D.",
+  facts: []
+};
+var products = [];
+var SVG = {
+  box: '<path d="M14 32l36-18 36 18v38L50 88 14 70z" fill="currentColor" opacity=".85"/><path d="M14 32l36 18 36-18M50 50v38" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/>',
+  pumpkin: '<rect x="45" y="12" width="10" height="18" rx="3" fill="#1f9d6b"/><ellipse cx="50" cy="60" rx="40" ry="30" fill="currentColor"/><ellipse cx="32" cy="60" rx="14" ry="28" fill="currentColor" opacity=".75"/><ellipse cx="68" cy="60" rx="14" ry="28" fill="currentColor" opacity=".75"/><path d="M30 52l9-9 5 12zM70 52l-9-9-5 12z" fill="#151816"/><path d="M32 68q18 14 36 0" stroke="#151816" stroke-width="5" fill="none" stroke-linecap="round"/>',
+  vent: '<rect x="16" y="26" width="68" height="48" rx="6" fill="currentColor"/><path d="M26 38h48M26 50h48M26 62h48" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+  key: '<circle cx="30" cy="30" r="14" fill="none" stroke="currentColor" stroke-width="7"/><rect x="34" y="46" width="48" height="34" rx="6" fill="currentColor"/><path d="M44 63h28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
+  bauble: '<rect x="42" y="10" width="16" height="12" rx="2" fill="currentColor" opacity=".6"/><circle cx="50" cy="58" r="32" fill="currentColor"/><path d="M30 52c6-10 14-14 24-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>'
+};
+var cart = [];
+try { cart = JSON.parse(localStorage.getItem("dosprint-cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
+var filter = "all";
+var $ = function (id) { return document.getElementById(id); };
+function zl(n) { return n.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " zł"; }
+function unit(p, q) { return p.dn && p.dp && q >= p.dn ? Math.round(p.price * (100 - p.dp)) / 100 : p.price; }
+function saveCart() { try { localStorage.setItem("dosprint-cart", JSON.stringify(cart)); } catch (e) {} }
+function prod(id) { return products.filter(function (p) { return p.id === id; })[0]; }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/g, "-").replace(/^-|-$/g, "") || "produkt"; }
+function imgPath(s) { return typeof s === "string" && /^[\w\-.\/%]+$/.test(s) ? (s.charAt(0) === "/" ? s : "/" + s) : ""; }
+function metaLine(p) {
+  var parts = [];
+  if (p.dn && p.dp) parts.push("−" + p.dp + "% od " + p.dn + " szt.");
+  if (p.note) parts.push(p.note);
+  return parts.join(" · ");
+}
+
+function norm(raw, idx, used) {
+  var id = slug(raw.name || "produkt");
+  if (used[id]) id += "-" + idx;
+  used[id] = 1;
+  return {
+    id: id, name: String(raw.name || "Produkt"), price: Number(raw.price) || 0,
+    desc: raw.description || "", note: raw.note || "",
+    cats: Array.isArray(raw.categories) ? raw.categories : [],
+    dn: Number(raw.discount_from) || 0, dp: Number(raw.discount_percent) || 0,
+    image: imgPath(raw.image), icon: SVG[raw.icon] ? raw.icon : "box"
+  };
+}
+
+function renderFacts() {
+  $("facts").innerHTML = (settings.facts || []).map(function (t) {
+    t = String(t); var i = t.indexOf(" ");
+    return i < 0 ? '<span><b>' + esc(t) + '</b></span>' : '<span><b>' + esc(t.slice(0, i)) + '</b>' + esc(t.slice(i)) + '</span>';
+  }).join("");
+}
+function renderSettings() {
+  $("hero-title").textContent = settings.hero_title;
+  $("hero-text").textContent = settings.hero_text;
+  $("f-email").textContent = settings.email;
+  $("f-ph1").textContent = settings.phone1;
+  $("f-ph2").textContent = settings.phone2 || "";
+  renderFacts();
+}
+
+function renderGrid() {
+  var list = products.filter(function (p) { return filter === "all" || p.cats.indexOf(filter) > -1; });
+  if (!list.length) { $("grid").innerHTML = '<p class="empty-shop">' + (products.length ? "Brak produktów w tej kategorii." : "Oferta jest chwilowo niedostępna.") + '</p>'; return; }
+  $("grid").innerHTML = list.map(function (p) {
+    var cat = p.cats[0];
+    var tag = cat ? '<span class="tag">' + (cat === "auto" ? "Do auta" : "Sezonowe") + '</span>' : "";
+    var img = p.image ? '<img class="photo" src="/.netlify/images?url=' + encodeURIComponent(p.image) + '&amp;w=800&amp;fit=cover" data-o="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="if(this.dataset.o&amp;&amp;this.src.indexOf(\'netlify/images\')>-1){this.src=this.dataset.o}else{this.remove()}">' : "";
+    return '<article class="card"><div class="thumb">' + tag + '<svg viewBox="0 0 100 100" aria-hidden="true">' + SVG[p.icon] + '</svg>' + img + '</div>' +
+      '<div class="body"><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p><div class="meta">' + esc(metaLine(p)) + '</div>' +
+      '<div class="row"><span class="price">' + zl(p.price) + '</span><button class="add" type="button" data-add="' + esc(p.id) + '">Dodaj</button></div></div></article>';
+  }).join("");
+}
+
+function count() { return cart.reduce(function (a, i) { return a + i.q; }, 0); }
+function total() { return cart.reduce(function (a, i) { var p = prod(i.id); return Math.round((a + i.q * unit(p, i.q)) * 100) / 100; }, 0); }
+
+function renderCart() {
+  $("count").textContent = count();
+  var b = $("cart-body");
+  if (!cart.length) { b.innerHTML = '<p class="empty">Koszyk jest pusty. Dodaj coś z oferty.</p>'; return; }
+  var lines = cart.map(function (i) {
+    var p = prod(i.id);
+    return '<div class="line"><div><div class="nm">' + esc(p.name) + '</div><div class="sub">' + zl(unit(p, i.q)) + ' za sztukę' + (p.dn && p.dp && i.q >= p.dn ? ' (rabat −' + p.dp + '%)' : '') + '</div></div>' +
+      '<div class="price">' + zl(unit(p, i.q) * i.q) + '</div>' +
+      '<div class="qty"><button type="button" data-dec="' + esc(i.id) + '" aria-label="Mniej">−</button><span>' + i.q + '</span><button type="button" data-inc="' + esc(i.id) + '" aria-label="Więcej">+</button></div>' +
+      '<button class="rm" type="button" data-rm="' + esc(i.id) + '" style="justify-self:end">Usuń</button></div>';
+  }).join("");
+  b.innerHTML = lines + '<div class="total"><span>Razem</span><span>' + zl(total()) + '</span></div>' +
+    '<p class="note">Koszt wysyłki podamy po złożeniu zamówienia.</p>' +
+    '<form id="order" novalidate>' +
+    '<label for="f-name">Imię i nazwisko<input id="f-name" name="name" autocomplete="name" required></label>' +
+    '<div class="two"><label for="f-mail">E-mail<input id="f-mail" name="mail" type="email" autocomplete="email" required></label>' +
+    '<label for="f-tel">Telefon<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label></div>' +
+    '<label for="f-addr">Adres wysyłki<textarea id="f-addr" name="addr" autocomplete="street-address" required></textarea></label>' +
+    '<label for="f-ship">Dostawa<select id="f-ship" name="ship"><option>Kurier</option><option>Paczkomat</option><option>Odbiór osobisty</option></select></label>' +
+    '<label for="f-note">Kolory i uwagi (np. kolor, napis na breloku)<textarea id="f-note" name="note"></textarea></label>' +
+    '<input class="honey" name="bot" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<p class="errmsg" id="err" hidden>Uzupełnij imię, poprawny e-mail i adres.</p>' +
+    '<button class="primary" type="submit" id="send">Wyślij zamówienie</button></form>';
+}
+
+function openCart() { $("drawer").hidden = false; $("scrim").hidden = false; renderCart(); }
+function closeCart() { $("drawer").hidden = true; $("scrim").hidden = true; }
+function change(id, d) {
+  var it = cart.filter(function (i) { return i.id === id; })[0];
+  if (!it) return;
+  it.q += d;
+  if (it.q <= 0) cart = cart.filter(function (i) { return i.id !== id; });
+  saveCart(); renderCart();
+}
+
+document.addEventListener("click", function (e) {
+  var t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.add) {
+    var it = cart.filter(function (i) { return i.id === t.dataset.add; })[0];
+    if (it) it.q++; else cart.push({ id: t.dataset.add, q: 1 });
+    saveCart(); renderCart();
+    t.textContent = "Dodano ✓";
+    setTimeout(function () { t.textContent = "Dodaj"; }, 1000);
+  } else if (t.dataset.inc) change(t.dataset.inc, 1);
+  else if (t.dataset.dec) change(t.dataset.dec, -1);
+  else if (t.dataset.rm) { cart = cart.filter(function (i) { return i.id !== t.dataset.rm; }); saveCart(); renderCart(); }
+  else if (t.dataset.f) {
+    filter = t.dataset.f;
+    document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === t ? "true" : "false"); });
+    renderGrid();
+  }
+});
+$("open-cart").addEventListener("click", openCart);
+$("close-cart").addEventListener("click", closeCart);
+$("scrim").addEventListener("click", closeCart);
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCart(); });
+
+function showFallback(txt) {
+  $("cart-body").innerHTML = '<div class="done"><h3>Nie udało się wysłać automatycznie</h3>' +
+    '<p>Skopiuj poniższe zamówienie i wyślij je na adres <span class="mailbox">' + esc(settings.email) + '</span>.</p>' +
+    '<textarea id="sum" readonly>' + esc(txt) + '</textarea>' +
+    '<div class="acts"><button class="primary" style="width:auto" type="button" id="copy">Kopiuj zamówienie</button>' +
+    '<button class="ghost" type="button" id="back">Wróć do koszyka</button></div><p class="note" id="copied" hidden>Skopiowano.</p></div>';
+  $("back").onclick = renderCart;
+  $("copy").onclick = function () {
+    var ta = $("sum");
+    function fb() { ta.focus(); ta.select(); }
+    try { navigator.clipboard.writeText(txt).then(function () { $("copied").hidden = false; }, fb); } catch (err) { fb(); }
+  };
+}
+
+document.addEventListener("submit", function (e) {
+  if (e.target.id !== "order") return;
+  e.preventDefault();
+  var f = e.target, v = function (n) { return f.elements[n].value.trim(); };
+  if (v("bot")) return;
+  if (!v("name") || !v("addr") || !/^\S+@\S+\.\S+$/.test(v("mail"))) { $("err").hidden = false; return; }
+  var lines = cart.map(function (i) { var p = prod(i.id); return "- " + p.name + " × " + i.q + " = " + zl(unit(p, i.q) * i.q); }).join("\n");
+  var sum = total();
+  var txt = "ZAMÓWIENIE – DosPrint\n\n" + lines + "\n\nRazem (bez wysyłki): " + zl(sum) +
+    "\n\nDane klienta:\n" + v("name") + "\n" + v("mail") + (v("tel") ? "\n" + v("tel") : "") +
+    "\n\nAdres wysyłki:\n" + v("addr") + "\n\nDostawa: " + v("ship") + (v("note") ? "\n\nUwagi: " + v("note") : "");
+  var btn = $("send"); btn.disabled = true; btn.textContent = "Wysyłam…";
+  var body = new URLSearchParams({ "form-name": "zamowienie", "bot-field": "", imie: v("name"), email: v("mail"), telefon: v("tel"), adres: v("addr"), dostawa: v("ship"), uwagi: v("note"), zamowienie: lines, razem: zl(sum) });
+  fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
+    .then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      cart = []; saveCart();
+      $("count").textContent = 0;
+      $("cart-body").innerHTML = '<div class="done"><h3>Dziękujemy za zamówienie!</h3><p>Zamówienie zostało wysłane. Odezwiemy się na adres <b>' + esc(v("mail")) + '</b> z kosztem wysyłki i danymi do płatności.</p><button class="ghost" type="button" id="close2">Zamknij</button></div>';
+      $("close2").onclick = closeCart;
+    })
+    .catch(function () { showFallback(txt); });
+});
+
+function load(url) { return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }); }
+load("content/settings.json").then(function (s) {
+  for (var k in s) if (s[k] !== null && s[k] !== undefined && s[k] !== "") settings[k] = s[k];
+}).catch(function () {}).then(renderSettings);
+load("content/products.json").then(function (d) {
+  var used = {};
+  products = (d.products || []).map(function (r, i) { return norm(r, i, used); });
+  cart = cart.filter(function (i) { return i && prod(i.id) && i.q > 0; });
+  renderGrid(); renderCart();
+}).catch(function () { renderGrid(); });
+renderCart();
+</script>
+</body>
+</html>

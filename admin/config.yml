@@ -1,0 +1,66 @@
+# Panel edycji sklepu DosPrint (Decap CMS).
+# WAŻNE: w linii "repo" wpisz swój login GitHub i nazwę repozytorium, np. jan-kowalski/dosprint-sklep
+backend:
+  name: github
+  repo: TWOJ-LOGIN-GITHUB/dosprint-sklep
+  branch: main
+
+locale: pl
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: sklep
+    label: Sklep
+    files:
+      - name: produkty
+        label: Produkty
+        file: content/products.json
+        format: json
+        fields:
+          - label: Lista produktów
+            name: products
+            widget: list
+            label_singular: produkt
+            summary: "{{fields.name}} – {{fields.price}} zł"
+            fields:
+              - { label: Nazwa, name: name, widget: string }
+              - { label: "Cena (zł)", name: price, widget: number, value_type: float, min: 0 }
+              - { label: Opis, name: description, widget: text, required: false }
+              - { label: "Dodatkowa informacja (np. Halloween)", name: note, widget: string, required: false }
+              - label: Kategorie
+                name: categories
+                widget: select
+                multiple: true
+                required: false
+                options:
+                  - { label: "Do samochodu", value: auto }
+                  - { label: "Sezonowe", value: sezon }
+              - { label: Zdjęcie, name: image, widget: image, required: false }
+              - { label: "Rabat od ilu sztuk (opcjonalnie)", name: discount_from, widget: number, value_type: int, min: 1, required: false }
+              - { label: "Rabat w procentach (opcjonalnie)", name: discount_percent, widget: number, value_type: int, min: 1, max: 90, required: false }
+              - label: "Ikona, gdy brak zdjęcia"
+                name: icon
+                widget: select
+                default: box
+                required: false
+                options:
+                  - { label: Pudełko, value: box }
+                  - { label: Kratka nawiewu (auto), value: vent }
+                  - { label: Brelok, value: key }
+                  - { label: Bombka, value: bauble }
+                  - { label: Dynia, value: pumpkin }
+      - name: ustawienia
+        label: Teksty i kontakt
+        file: content/settings.json
+        format: json
+        fields:
+          - { label: "Nagłówek strony", name: hero_title, widget: string }
+          - { label: "Podtytuł", name: hero_text, widget: text }
+          - label: "Krótkie informacje pod podtytułem (np. −10% od 10 sztuk)"
+            name: facts
+            widget: list
+            field: { label: Tekst, name: text, widget: string }
+          - { label: "E-mail", name: email, widget: string }
+          - { label: "Telefon 1", name: phone1, widget: string }
+          - { label: "Telefon 2", name: phone2, widget: string, required: false }

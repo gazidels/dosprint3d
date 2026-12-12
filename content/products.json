@@ -1,0 +1,13 @@
+{
+  "products": [
+    { "name": "Zestaw 4 bombek choinkowych LED", "price": 119.99, "description": "Ozdobne, podświetlane bombki choinkowe na Boże Narodzenie.", "note": "", "categories": ["sezon"], "image": "", "discount_from": 2, "discount_percent": 15, "icon": "bauble" },
+    { "name": "Breloki magnetyczne dla par", "price": 39.99, "description": "Zakochane pieski w czapkach Mikołaja.", "note": "Prezent świąteczny", "categories": ["sezon"], "image": "", "discount_from": null, "discount_percent": null, "icon": "key" },
+    { "name": "Dynia Halloween, lampka nocna", "price": 24.99, "description": "Fluorescencyjna dekoracja i lampka nocna, w zestawie 2 świeczki LED.", "note": "Halloween", "categories": ["sezon"], "image": "", "discount_from": null, "discount_percent": null, "icon": "pumpkin" },
+    { "name": "GhostFace, figurka i zapach do auta", "price": 24.99, "description": "Figurka i dyfuzor zapachu do samochodu.", "note": "Halloween", "categories": ["auto", "sezon"], "image": "", "discount_from": 10, "discount_percent": 10, "icon": "vent" },
+    { "name": "Potworny Szkielet, figurka i zapach do auta", "price": 29.99, "description": "Figurka i dyfuzor zapachu do samochodu.", "note": "Halloween", "categories": ["auto", "sezon"], "image": "", "discount_from": 10, "discount_percent": 10, "icon": "vent" },
+    { "name": "Klaun Pennywise, figurka i zapach do auta", "price": 29.9, "description": "Figurka i dyfuzor zapachu do samochodu.", "note": "Halloween", "categories": ["auto", "sezon"], "image": "", "discount_from": 10, "discount_percent": 10, "icon": "vent" },
+    { "name": "Stitch z sercem, figurka i zapach do auta", "price": 24.99, "description": "Figurka do samochodu z zapachem.", "note": "", "categories": ["auto"], "image": "", "discount_from": 10, "discount_percent": 10, "icon": "vent" },
+    { "name": "Pikaczu, figurka i zapach do auta", "price": 29.99, "description": "Figurka i dyfuzor zapachu do samochodu.", "note": "", "categories": ["auto"], "image": "", "discount_from": 10, "discount_percent": 10, "icon": "vent" },
+    { "name": "Miś z sercem, figurka i zapach do auta", "price": 24.99, "description": "Figurka do samochodu z zapachem.", "note": "", "categories": ["auto"], "image": "", "discount_from": 10, "discount_percent": 10, "icon": "vent" }
+  ]
+}
