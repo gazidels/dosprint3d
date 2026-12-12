@@ -3,11 +3,14 @@
     {
       "discount_percent": 10,
       "discount_from": 2,
-      "price": 119.99,
+      "price": 100,
       "name": "Zestaw 4 bombek choinkowych LED",
       "gallery": [
         "/images/uploads/1236.jpg",
-        "/images/uploads/1240.jpg"
+        "/images/uploads/1237.jpg",
+        "/images/uploads/1238.jpg",
+        "/images/uploads/1239.jpg",
+        "/images/uploads/1235.jpg"
       ],
       "note": "Boże Narodzenie ",
       "icon": "bauble",
