@@ -36,9 +36,15 @@ collections:
                 options:
                   - { label: "Do samochodu", value: auto }
                   - { label: "Sezonowe", value: sezon }
-              - { label: Zdjęcie, name: image, widget: image, required: false }
-              - { label: "Rabat od ilu sztuk (opcjonalnie)", name: discount_from, widget: number, value_type: int, min: 1, required: false }
-              - { label: "Rabat w procentach (opcjonalnie)", name: discount_percent, widget: number, value_type: int, min: 1, max: 90, required: false }
+              - { label: "Zdjęcie główne", name: image, widget: image, required: false }
+              - label: "Dodatkowe zdjęcia (możesz dodać ile chcesz)"
+                name: gallery
+                widget: list
+                label_singular: zdjęcie
+                required: false
+                field: { label: Zdjęcie, name: image, widget: image }
+              - { label: "Rabat od ilu sztuk (opcjonalnie)", name: discount_from, widget: number, value_type: int, required: false }
+              - { label: "Rabat w procentach (opcjonalnie)", name: discount_percent, widget: number, value_type: int, required: false }
               - label: "Ikona, gdy brak zdjęcia"
                 name: icon
                 widget: select
